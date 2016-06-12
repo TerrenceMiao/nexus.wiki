@@ -1,0 +1,15 @@
+Gradle settings file *~/.gradle/init.gradle*:
+
+[source,groovy]
+----
+allprojects {
+    ext.RepoConfigurator = {
+        maven {
+            url = uri('http://localhost:8081/repository/maven-public/')
+        }
+    }
+
+    buildscript.repositories RepoConfigurator
+    repositories RepoConfigurator
+}
+----
