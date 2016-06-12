@@ -1,0 +1,15 @@
+Make sure Nexus Repository has been setup with Self Signed certificate.
+
+### Create Docker Hub repository in Nexus
+
+### Create Docker Internal repository in Nexus
+
+### Create Docker Group repository in Nexus
+
+### Add Docker Native to access Insecure Registries
+
+### Reference
+* Private Registry for Docker, _https://books.sonatype.com/nexus-book/3.0/reference/docker.html_
+* Using Self-Signed Certificates with Nexus Repository Manager and Docker Daemon, _https://support.sonatype.com/hc/en-us/articles/217542177_
+* SSL Certificate Guide, https://support.sonatype.com/hc/en-us/articles/213465768#generate-self-signed
+* _https://github.com/TerrenceMiao/nexus/wiki/Setup-HTTPS-access-Nexus-Repository-Manager-OSS-3.xx_
