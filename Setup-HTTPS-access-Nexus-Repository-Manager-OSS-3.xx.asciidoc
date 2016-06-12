@@ -41,6 +41,7 @@ terrence@Silencer /Applications/nexus-3.0.0-03/etc
 
 Don't enable / include *jetty-http-redirect-to-https.xml* file due to Gradle / Maven don't recognise Self Signed certifiate.
 
+### Test
 Restart Nexus and try to access:
 
 http://localhost:8081
