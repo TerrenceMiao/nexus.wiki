@@ -1,0 +1,48 @@
+### Generate Self Signed certificate
+On a Mac at home, with Bigpond internet access. Full host name is "*silencer.bigpond*" and IP Address is *10.0.0.9*.
+
+[source,bash]
+----
+terrence@Silencer /Applications/nexus-3.0.0-03/etc/ssl
+00:13:05 𝜆 keytool -genkeypair -keystore keystore.jks -storepass changeit -keypass changeit -alias jetty -keyalg RSA -keysize 2048 -validity 5000 -dname "CN=*.bigpond, O=Sonatype, L=Unspecified, ST=Unspecified, C=AU" -ext "SAN=DNS:silencer.bigpond,IP:10.0.0.9" -ext "BC=ca:true"
+----
+
+### Enable HTTPS access
+Change jetty-https.xml file:
+
+[source.bash]
+----
+terrence@Silencer /Applications/nexus-3.0.0-03/etc
+00:18:59 𝜆 diff jetty-https.xml jetty-https.xml.orig
+25,26c25,26
+<     <Set name="KeyStorePassword">changeit</Set>
+<     <Set name="KeyManagerPassword">changeit</Set>
+---
+>     <Set name="KeyStorePassword">OBF:1v2j1uum1xtv1zej1zer1xtn1uvk1v1v</Set>
+>     <Set name="KeyManagerPassword">OBF:1v2j1uum1xtv1zej1zer1xtn1uvk1v1v</Set>
+28c28
+<     <Set name="TrustStorePassword">changeit</Set>
+---
+>     <Set name="TrustStorePassword">OBF:1v2j1uum1xtv1zej1zer1xtn1uvk1v1v</Set>
+----
+
+Add SSL port and include *jetty-https.xml* in file:
+[source.bash]
+----
+terrence@Silencer /Applications/nexus-3.0.0-03/etc
+00:19:06 𝜆 diff org.sonatype.nexus.cfg org.sonatype.nexus.cfg.orig
+3d2
+< application-port-ssl=8444
+5c4
+< nexus-args=${karaf.etc}/jetty.xml,${karaf.etc}/jetty-http.xml,${karaf.etc}/jetty-https.xml,${karaf.etc}/jetty-requestlog.xml
+---
+> nexus-args=${karaf.etc}/jetty.xml,${karaf.etc}/jetty-http.xml,${karaf.etc}/jetty-requestlog.xml
+----
+
+Don't enable / include *jetty-http-redirect-to-https.xml* file due to Gradle / Maven don't recognise Self Signed certifiate.
+
+Restart Nexus and try to access:
+
+http://localhost:8081
+
+https://localhost:8444
