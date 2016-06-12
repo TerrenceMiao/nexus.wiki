@@ -12,6 +12,14 @@ image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker-group%20r
 ### Add Docker Native to access Insecure Registries
 image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker%20native%20-%20Insecure%20registries.png[Docker Native Insecure registries]
 
+### Test
+[source,bash]
+----
+𝜆 docker login silencer.bigpond:18443
+
+𝜆 docker pull silencer.bigpond:18443/jtech/tomcat:latest
+----
+
 ### Reference
 * Private Registry for Docker, _https://books.sonatype.com/nexus-book/3.0/reference/docker.html_
 * Using Self-Signed Certificates with Nexus Repository Manager and Docker Daemon, _https://support.sonatype.com/hc/en-us/articles/217542177_
