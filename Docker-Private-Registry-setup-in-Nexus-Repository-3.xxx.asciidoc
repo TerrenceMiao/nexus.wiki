@@ -1,12 +1,16 @@
 Make sure Nexus Repository has been setup with Self Signed certificate.
 
 ### Create Docker Hub repository in Nexus
+image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker-hub%20repository.png[Docker Hub repository]
 
 ### Create Docker Internal repository in Nexus
+image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker-internal%20repository.png[Docker Internal repository]
 
 ### Create Docker Group repository in Nexus
+image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker-group%20repository.png[Docker Group repository]
 
 ### Add Docker Native to access Insecure Registries
+image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker%20native%20-%20Insecure%20registries.png[Docker Native Insecure registries]
 
 ### Reference
 * Private Registry for Docker, _https://books.sonatype.com/nexus-book/3.0/reference/docker.html_
