@@ -25,7 +25,9 @@ Inside Docker machine, follow these steps:
 ----
 $ sudo cat silencer.bigpond.pem >> /etc/ssl/certs/ca-certificates.crt
 $ sodo /etc/init.d/docker restart
+$ tail -f /var/lib/boot2docker/docker.log
 ----
+Note: Due to boot2docker iso image is immutable, the change made in docker machine is ephemeral after docker machine is restarted.
 
 ### Test
 [source,bash]
@@ -47,7 +49,7 @@ Login Succeeded
 𝜆 docker tag 0ecd0fdf7a18 silencer.bigpond:18444/jtech/camel-spring:latest
 𝜆 docker push silencer.bigpond:18444/jtech/camel-spring:latest
 ----
-
+ 
 ### Reference
 * Private Registry for Docker, _https://books.sonatype.com/nexus-book/3.0/reference/docker.html_
 * Using Self-Signed Certificates with Nexus Repository Manager and Docker Daemon, _https://support.sonatype.com/hc/en-us/articles/217542177_
