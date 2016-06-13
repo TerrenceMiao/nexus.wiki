@@ -10,11 +10,9 @@ image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker-internal%
 image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker-group%20repository.png[Docker Group repository]
 
 ### Add Docker Native to access Insecure Registries
-This approach currently *ONLY* works with "docker pull", but not "docker push" with error "x509: certificate signed by unknown authority".
-
 image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker%20native%20-%20Insecure%20registries.png[Docker Native Insecure registries]
 
-OR logon Docker Virtual Machine directly:
+Another approach when run Docker Native is logon Docker Virtual Machine directly:
 [source,bash]
 ----
 𝜆 keytool -printcert -rfc -sslserver silencer.bigpond:8444 > silencer.bigpond.pem
