@@ -10,18 +10,47 @@ image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker-internal%
 image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker-group%20repository.png[Docker Group repository]
 
 ### Add Docker Native to access Insecure Registries
+This approach currently *ONLY* works with "docker pull", but not "docker push" with error "x509: certificate signed by unknown authority".
 image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker%20native%20-%20Insecure%20registries.png[Docker Native Insecure registries]
+
+### Add Self Signed CA certificate into Docker's CA list
+This approach works with Docker Toolbox.
+[source,bash]
+----
+𝜆 keytool -printcert -rfc -sslserver silencer.bigpond:8444 > silencer.bigpond.pem
+𝜆 docker-machine ssh default
+----
+Inside Docker machine, follow these steps:
+[source,bash]
+----
+$ sudo cat silencer.bigpond.pem >> /etc/ssl/certs/ca-certificates.crt
+$ sodo /etc/init.d/docker restart
+----
 
 ### Test
 [source,bash]
 ----
 𝜆 docker login silencer.bigpond:18443
+Username: admin
+Password: admin123
+Login Succeeded
 
+𝜆 docker search silencer.bigpond:18443/tomcat
 𝜆 docker pull silencer.bigpond:18443/jtech/tomcat:latest
+
+𝜆 docker login silencer.bigpond:18444
+Username: admin
+Password: admin123
+Login Succeeded
+
+𝜆 docker build -t jtech/camel-spring:latest .
+𝜆 docker tag 0ecd0fdf7a18 silencer.bigpond:18444/jtech/camel-spring:latest
+𝜆 docker push silencer.bigpond:18444/jtech/camel-spring:latest
 ----
 
 ### Reference
 * Private Registry for Docker, _https://books.sonatype.com/nexus-book/3.0/reference/docker.html_
 * Using Self-Signed Certificates with Nexus Repository Manager and Docker Daemon, _https://support.sonatype.com/hc/en-us/articles/217542177_
-* SSL Certificate Guide, https://support.sonatype.com/hc/en-us/articles/213465768#generate-self-signed
-* _https://github.com/TerrenceMiao/nexus/wiki/Setup-HTTPS-access-Nexus-Repository-Manager-OSS-3.xx_
+* SSL Certificate Guide, _https://support.sonatype.com/hc/en-us/articles/213465768_
+* Setup HTTPS access Nexus Repository, _https://github.com/TerrenceMiao/nexus/wiki/Setup-HTTPS-access-Nexus-Repository-Manager-OSS-3.xx_
+* Add Self Signed CA certificate into Docker's CA list, _https://github.com/klippx/inject-docker-certs_
