@@ -9,10 +9,11 @@ image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker-internal%
 ### Create Docker Group repository in Nexus
 image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker-group%20repository.png[Docker Group repository]
 
-### Add Docker Native to access Insecure Registries
+### With Docker Native 
+##### Add Docker Private Registry in Insecure Registries
 image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker%20native%20-%20Insecure%20registries.png[Docker Native Insecure registries]
 
-Another approach when run Docker Native is logon Docker Virtual Machine directly:
+##### Add Docker Private Registry server's certificate into Docker Virtual Machine CA list
 [source,bash]
 ----
 𝜆 keytool -printcert -rfc -sslserver silencer.bigpond:8444 > silencer.bigpond.pem
@@ -63,8 +64,8 @@ $ sodo /etc/init.d/docker restart
 $ tail -f /var/lib/boot2docker/docker.log
 ----
 
-### Add Self Signed CA certificate into Docker's CA list
-This approach works with Docker Toolbox.
+### With Docker Toolbox
+##### Add Docker Private Registry server's certificate into Docker Virtual Machine CA list
 [source,bash]
 ----
 𝜆 keytool -printcert -rfc -sslserver silencer.bigpond:8444 > silencer.bigpond.pem
@@ -79,7 +80,11 @@ $ sodo /etc/init.d/docker restart
 $ tail -f /var/lib/boot2docker/docker.log
 ----
 
-Note: Due to Docker Virtual Machine is immutable, the change made inside VM is ephemeral and lost after VM is restarted.
+#### Note 
+----
+Due to Docker Virtual Machine is immutable, the change made inside VM is ephemeral and lost after VM is restarted.
+----
+
 
 ### Test
 [source,bash]
