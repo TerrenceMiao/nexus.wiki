@@ -56,3 +56,4 @@ Login Succeeded
 * SSL Certificate Guide, _https://support.sonatype.com/hc/en-us/articles/213465768_
 * Setup HTTPS access Nexus Repository, _https://github.com/TerrenceMiao/nexus/wiki/Setup-HTTPS-access-Nexus-Repository-Manager-OSS-3.xx_
 * Add Self Signed CA certificate into Docker's CA list, _https://github.com/klippx/inject-docker-certs_
+* Adding Self Signed certificate in Docker Native for Mac, _https://forums.docker.com/t/adding-self-signed-certificates/9761_
