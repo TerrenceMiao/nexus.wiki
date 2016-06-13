@@ -100,7 +100,7 @@ Password: admin123
 Login Succeeded
 
 𝜆 docker build -t jtech/camel-spring:latest .
-𝜆 docker tag 0ecd0fdf7a18 silencer.bigpond:18444/jtech/camel-spring:latest
+𝜆 docker tag jtech/camel-spring silencer.bigpond:18444/jtech/camel-spring:latest
 𝜆 docker push silencer.bigpond:18444/jtech/camel-spring:latest
 ----
  
