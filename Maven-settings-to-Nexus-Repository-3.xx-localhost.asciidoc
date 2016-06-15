@@ -26,7 +26,7 @@ Maven settings file *~/.m2/settings.xml*:
             <!--This sends everything else to /public -->
             <id>nexus</id>
             <mirrorOf>*</mirrorOf>
-            <url>https://silencer.localdomain:8444/repository/maven-public/</url>
+            <url>https://silencer.bigpond:8444/repository/maven-public/</url>
         </mirror>
         <mirror>
             <!-- This sends everything else to /paradise-org-repositories -->
