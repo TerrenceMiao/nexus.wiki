@@ -82,6 +82,8 @@ $ sodo /etc/init.d/docker restart
 $ tail -f /var/lib/boot2docker/docker.log
 ----
 
+Press Ctrl + D and Ctrl + D to exist SCREEN program.
+ 
 #### Note 
 ----
 Due to Docker Virtual Machine is immutable, the change made inside VM is ephemeral and lost after VM is restarted.
