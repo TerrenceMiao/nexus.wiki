@@ -21,10 +21,10 @@ Gradle global settings file *~/.gradle/gradle.properties*:
 [source,groovy]
 ----
 // SAME username / password for other Atlassian product
-nexusBuildUserToken=mA2rGADk
-nexusBuildPassToken=tq+ThCP8csuDK2yrqjloRsXGHDBVbHGSU+cXgIGN5PEH
-nexusReleaseUserToken=mA2rGADk
-nexusReleasePassToken=tq+ThCP8csuDK2yrqjloRsXGHDBVbHGSU+cXgIGN5PEH
+nexusBuildUserToken=miaoGADk
+nexusBuildPassToken=tq+ThCP8csuDK2yrqjloRsXGHDBABCDEF+cXgIGN5PEH
+nexusReleaseUserToken=miaoGADk
+nexusReleasePassToken=tq+ThCP8csuDK2yrqjloRsXGHDBABCDEF+cXgIGN5PEH
 nexusRepoURL=https://nexus.cd.paradise.org/nexus/content/groups/auspost-ddc-repositories
 nexusSnapshotURL=https://nexus.cd.paradise.org/nexus/content/repositories/auspost-ddc-snapshots
 nexusReleaseURL=https://nexus.cd.paradise.org/nexus/content/repositories/auspost-ddc-releases
