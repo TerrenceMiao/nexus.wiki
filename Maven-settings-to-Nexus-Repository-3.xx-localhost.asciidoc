@@ -3,12 +3,36 @@ Maven settings file *~/.m2/settings.xml*:
 [source,xml]
 ----
 <settings>
+    <servers>
+        <server>
+            <id>paradise-org-repositories</id>
+            <username>miaoGADk</username>
+            <password>tq+ThCP8csuDK2yrqjloRsXGHDBABCDEF+cXgIGN5PEH</password>
+        </server>
+        <server>
+            <id>paradise-org-snapshots</id>
+            <username>miaoGADk</username>
+            <password>tq+ThCP8csuDK2yrqjloRsXGHDBABCDEF+cXgIGN5PEH</password>
+        </server>
+        <server>
+            <id>paradise-org-releases</id>
+            <username>miaoGADk</username>
+            <password>tq+ThCP8csuDK2yrqjloRsXGHDBABCDEF+cXgIGN5PEH</password>
+        </server>
+    </servers>
+
     <mirrors>
         <mirror>
             <!--This sends everything else to /public -->
             <id>nexus</id>
             <mirrorOf>*</mirrorOf>
             <url>http://localhost:8081/repository/maven-public/</url>
+        </mirror>
+        <mirror>
+            <!-- This sends everything else to /paradise-org-repositories -->
+            <id>paradise-org-repositories</id>
+            <mirrorOf>*</mirrorOf>
+            <url>https://nexus.cd.paradise.org/nexus/content/groups/paradise-org-repositories</url>
         </mirror>
     </mirrors>
 
@@ -42,11 +66,31 @@ Maven settings file *~/.m2/settings.xml*:
                 </pluginRepository>
             </pluginRepositories>
         </profile>
+        <profile>
+            <id>paradise-org-repositories</id>
+            <repositories>
+                <repository>
+                    <id>paradise-org-repositories</id>
+                    <url>https://nexus.cd.paradise.org/nexus/content/groups/paradise-org-repositories</url>
+                    <snapshots>
+                        <enabled>true</enabled>
+                    </snapshots>
+                </repository>
+            </repositories>
+        </profile>
     </profiles>
 
     <activeProfiles>
         <!--make the profile active all the time -->
         <activeProfile>nexus</activeProfile>
+        <activeProfile>paradise-org-repositories</activeProfile>
     </activeProfiles>
 </settings>
+----
+
+And with Maven settings:
+
+[source,xml]
+----
+MAVEN_OPTS=-Djavax.net.ssl.trustStore=/Applications/nexus/etc/ssl/keystore.jks -Djavax.net.ssl.trustStoreType=jks -Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.keyStore=/Applications/nexus/etc/ssl/keystore.jks -Djavax.net.ssl.keyStoreType=jks -Djavax.net.ssl.keyStorePassword=changeit
 ----
