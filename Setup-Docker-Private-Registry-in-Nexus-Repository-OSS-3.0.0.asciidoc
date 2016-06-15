@@ -82,7 +82,7 @@ $ sodo /etc/init.d/docker restart
 $ tail -f /var/lib/boot2docker/docker.log
 ----
 
-Press Ctrl + D and Ctrl + D to exist SCREEN program.
+Press Ctrl + D and Ctrl + D to exist SCREEN program. Type "screen -r" to re-entry SCREEN program.
  
 #### Note 
 ----
