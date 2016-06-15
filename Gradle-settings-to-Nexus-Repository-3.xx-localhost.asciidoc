@@ -7,7 +7,7 @@ allprojects {
         maven {
             // url = uri('http://localhost:8081/repository/maven-public/')
             // url = uri('https://localhost:8444/repository/maven-public/')
-            url = uri('https://silencer.localdomain:8444/repository/maven-public/')
+            url = uri('https://silencer.bigpond:8444/repository/maven-public/')
         }
     }
 
