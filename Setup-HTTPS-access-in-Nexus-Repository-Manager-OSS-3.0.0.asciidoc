@@ -7,7 +7,7 @@ terrence@Silencer /Applications/nexus-3.0.0-03/etc/ssl
 00:13:05 𝜆 keytool -genkeypair -keystore keystore.jks -storepass changeit -keypass changeit -alias jetty -keyalg RSA -keysize 2048 -validity 5000 -dname "CN=*.bigpond, O=Sonatype, L=Unspecified, ST=Unspecified, C=AU" -ext "SAN=DNS:silencer.bigpond,IP:10.0.0.9" -ext "BC=ca:true"
 ----
 
-OR
+OR run "nslookup 127.0.0.1" return full domain hostname e.g. "localhost.gateway".
 
 [source,bash]
 ----
