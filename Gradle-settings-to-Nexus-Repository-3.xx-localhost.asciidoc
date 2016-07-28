@@ -71,4 +71,18 @@ repositories {
     jcenter()
 }
 ...
+// configure plugins
+uploadArchives {
+    repositories {
+        mavenDeployer {
+            repository(url: nexusReleaseURL) {
+                authentication(userName: nexusBuildUserToken, password: nexusBuildPassToken);
+            }
+            snapshotRepository(url: nexusSnapshotURL) {
+                authentication(userName: nexusBuildUserToken, password: nexusBuildPassToken);
+            }
+        }
+    }
+}
+...
 ----
