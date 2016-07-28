@@ -37,3 +37,38 @@ systemProp.javax.net.ssl.keyStore=/Applications/nexus/etc/ssl/keystore.jks
 systemProp.javax.net.ssl.keyStoreType=jks
 systemProp.javax.net.ssl.keyStorePassword=changeit
 ----
+
+In Gradle project build.gradle file:
+
+[source,groovy]
+----
+buildscript {
+
+    ext {
+        nexus = {
+            credentials {
+                username nexusBuildUserToken
+                password nexusBuildPassToken
+            }
+            url nexusRepoURL
+        }
+    }
+
+    repositories {
+        maven(nexus)
+        jcenter()
+    }
+
+    dependencies {
+        ...
+    }
+}
+
+...
+
+repositories {
+    maven(nexus)
+    jcenter()
+}
+...
+----
