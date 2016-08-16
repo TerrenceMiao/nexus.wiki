@@ -90,6 +90,10 @@ Due to Docker Virtual Machine is immutable, the change made inside VM is ephemer
 ----
 
 
+### Additional Certificates
+Download 3rd party Repository server's certificate. Use tool like *KeyStore Explorer* to add 3rd party server certificates into existing *keystore.jks*. Due to a certificate chain that does not exist within the existing Java truststore, Java does not trust the certificate and fails to connect to the application.
+
+
 ### Test
 [source,bash]
 ----
