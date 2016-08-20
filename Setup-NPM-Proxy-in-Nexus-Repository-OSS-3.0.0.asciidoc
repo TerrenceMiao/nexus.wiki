@@ -1,2 +1,2 @@
 ### Create NPM Proxy repository in Nexus
-image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker-hub%20repository.png[Docker Hub repository]
+image::https://github.com/TerrenceMiao/nexus/blob/master/images/npm-proxy%20repository.png[NPM Proxy repository]
