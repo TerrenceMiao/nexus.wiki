@@ -78,9 +78,4 @@ Restart Nexus and access: https://localhost:8444
 ### Note
 * Use utility tool "KeyStore Explorer" add additional CA certificates into keystore.jks file, especially when Gradle / Maven output error like:
 
-> Could not resolve all dependencies for configuration ':classpath'.
-> Could not resolve org.springframework.boot:spring-boot-gradle-plugin:1.4.0.RELEASE. Required by: :paradise-userpreference-ms:1.0.0-SNAPSHOT
-> Could not resolve org.springframework.boot:spring-boot-gradle-plugin:1.4.0.RELEASE.
-> Could not get resource 'https://nexus.cd.paradise.org/nexus/content/groups/paradise-repositories/org/springframework/boot/spring-boot-gradle-plugin/1.4.0.RELEASE/spring-boot-gradle-plugin-1.4.0.RELEASE.pom'.
-> Could not HEAD 'https://nexus.cd.paradise.org/nexus/content/groups/paradise-repositories/org/springframework/boot/spring-boot-gradle-plugin/1.4.0.RELEASE/spring-boot-gradle-plugin-1.4.0.RELEASE.pom'.
 > sun.security.validator.ValidatorException: PKIX path building failed:     sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
