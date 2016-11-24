@@ -72,6 +72,12 @@ cqCkiA==
 -----END CERTIFICATE-----
 ----
 
+Or get another Repo server's certificate
+[source.bash]
+----
+𝜆 keytool -printcert -rfc -sslserver bitbucket.cd.paradise.org:443 > bitbucket.cd.paradise.org.pem
+----
+
 ### Test
 Restart Nexus and access: https://localhost:8444
 
