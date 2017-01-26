@@ -1,6 +1,6 @@
 Make sure Nexus Repository has been setup with Self Signed certificate, certificate for host/server e.g. "silencer.bigpond".
 
-The following instructions have been successfully tested in Nexus 3.2.0-01.
+The following instructions have been successfully tested in Nexus version *3.2.0-01*.
 
 ### Create Docker Hub repository in Nexus
 image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker-hub%20repository.png[Docker Hub repository]
@@ -118,7 +118,7 @@ Login Succeeded
 ----
 
 ### Note
-* Docker Private Registry ONLY supports HTTPS, NOT HTTP
+* Docker Private Registry ONLY supports *HTTPS*, NOT HTTP
 * Nexus repository MUST register and use server certificate for host e.g. "silencer.bigpond", NOT "localhost.bigpond" to run Docker Private Registry
 
 ### Reference
