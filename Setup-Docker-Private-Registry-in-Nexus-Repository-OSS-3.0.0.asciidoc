@@ -78,7 +78,7 @@ Inside Docker Virtual Machine, follow these steps:
 [source,bash]
 ----
 $ sudo cat silencer.bigpond.pem >> /etc/ssl/certs/ca-certificates.crt
-$ sodo /etc/init.d/docker restart
+$ sudo /etc/init.d/docker restart
 $ tail -f /var/lib/boot2docker/docker.log
 ----
 
