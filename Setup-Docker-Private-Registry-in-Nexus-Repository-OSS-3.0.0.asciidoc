@@ -115,6 +115,9 @@ Login Succeeded
 𝜆 docker build -t jtech/camel-spring:latest .
 𝜆 docker tag jtech/camel-spring silencer.bigpond:18444/jtech/camel-spring:latest
 𝜆 docker push silencer.bigpond:18444/jtech/camel-spring:latest
+
+# Try with "--disable-content-trust" if error like "Get https://silencer.gateway:18444/v1/_ping: x509: certificate signed by unknown authority"
+𝜆 docker push --disable-content-trust silencer.bigpond:18444/jtech/camel-spring:latest
 ----
 
 ### Note
