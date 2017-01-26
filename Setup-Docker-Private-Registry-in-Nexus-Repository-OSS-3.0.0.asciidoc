@@ -15,7 +15,7 @@ image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker-group%20r
 ##### Add Docker Private Registry in Insecure Registries
 image::https://github.com/TerrenceMiao/nexus/blob/master/images/docker%20native%20-%20Insecure%20registries.png[Docker Native Insecure registries]
 
-Currently, this approach *ONLY* support "*docker pull*" but not "*docker push*" with "*x509: certificate signed by unknown authority*" error
+Currently, this approach *ONLY* support "*docker pull*". "*docker push*" with "*x509: certificate signed by unknown authority*" error. Work around by adding "--disable-content-trust" option on "*docker push*" command line.
 
 ##### Add Docker Private Registry server's certificate into Docker Virtual Machine CA list
 [source,bash]
