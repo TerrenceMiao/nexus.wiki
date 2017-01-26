@@ -15,6 +15,14 @@ terrence@Silencer /Applications/nexus-3.0.0-03/etc/ssl
 00:13:05 𝜆 keytool -genkeypair -keystore keystore.jks -storepass changeit -keypass changeit -alias jetty -keyalg RSA -keysize 2048 -validity 5000 -dname "CN=*.gateway, O=Sonatype, L=Unspecified, ST=Unspecified, C=AU" -ext "SAN=DNS:localhost.gateway,IP:127.0.0.1" -ext "BC=ca:true"
 ----
 
+Now, can generate self-signed server certificate without specifying IP address.
+
+[source,bash]
+----
+terrence@Silencer /usr/local/nexus-3.2.0-01/etc/ssl
+00:13:05 𝜆 keytool -genkeypair -keystore keystore.jks -storepass changeit -keypass changeit -alias jetty -keyalg RSA -keysize 2048 -validity 5000 -dname "CN=*.gateway, O=Sonatype, L=Unspecified, ST=Unspecified, C=AU" -ext "SAN=DNS:silencer.gateway" -ext "BC=ca:true"
+----
+
 ### Enable HTTPS access
 Change jetty-https.xml file:
 
