@@ -3,32 +3,34 @@ On a Mac at home, with Bigpond internet access. Full host name is "*silencer.big
 
 [source,bash]
 ----
-terrence@Silencer /Applications/nexus-3.0.0-03/etc/ssl
+terrence@Silencer /usr/local//nexus-3.10.0-04/etc/ssl
 00:13:05 𝜆 keytool -genkeypair -keystore keystore.jks -storepass changeit -keypass changeit -alias jetty -keyalg RSA -keysize 2048 -validity 5000 -dname "CN=*.bigpond, O=Sonatype, L=Unspecified, ST=Unspecified, C=AU" -ext "SAN=DNS:silencer.bigpond,IP:10.0.0.9" -ext "BC=ca:true"
 ----
 
-OR run "nslookup 127.0.0.1" return full domain hostname e.g. "localhost.gateway".
+OR with different Internet Gateway, which has a different hostname and domain name. Run "nslookup 127.0.0.1" return full domain hostname e.g. "localhost.gateway".
 
 [source,bash]
 ----
-terrence@Silencer /Applications/nexus-3.0.0-03/etc/ssl
+terrence@Silencer /usr/local/nexus-3.10.0-04/etc/ssl
 00:13:05 𝜆 keytool -genkeypair -keystore keystore.jks -storepass changeit -keypass changeit -alias jetty -keyalg RSA -keysize 2048 -validity 5000 -dname "CN=*.gateway, O=Sonatype, L=Unspecified, ST=Unspecified, C=AU" -ext "SAN=DNS:localhost.gateway,IP:127.0.0.1" -ext "BC=ca:true"
 ----
 
-Now, can generate self-signed server certificate without specifying IP address.
+OR, generate self-signed server certificate without specifying IP address.
 
 [source,bash]
 ----
-terrence@Silencer /usr/local/nexus-3.2.0-01/etc/ssl
+terrence@Silencer /usr/local/nexus-3.10.0-04/etc/ssl
 00:13:05 𝜆 keytool -genkeypair -keystore keystore.jks -storepass changeit -keypass changeit -alias jetty -keyalg RSA -keysize 2048 -validity 5000 -dname "CN=*.gateway, O=Sonatype, L=Unspecified, ST=Unspecified, C=AU" -ext "SAN=DNS:silencer.gateway" -ext "BC=ca:true"
 ----
+
+Make sure keystore.jks file is under /usr/local/nexus-3.10.0-04/etc/ssl directory.
 
 ### Enable HTTPS access
 Change jetty-https.xml file:
 
 [source.bash]
 ----
-terrence@Silencer /Applications/nexus-3.0.0-03/etc
+terrence@Silencer /usr/local/nexus-3.10.0-04/etc/jetty
 00:18:59 𝜆 diff jetty-https.xml jetty-https.xml.orig
 25,26c25,26
 <     <Set name="KeyStorePassword">changeit</Set>
@@ -45,14 +47,14 @@ terrence@Silencer /Applications/nexus-3.0.0-03/etc
 Add SSL port and include *jetty-https.xml* in file:
 [source.bash]
 ----
-terrence@Silencer /Applications/nexus-3.0.0-03/etc
-00:19:06 𝜆 diff org.sonatype.nexus.cfg org.sonatype.nexus.cfg.orig
-3d2
+terrence@Silencer /usr/local/nexus-3.10.0-04/etc
+00:19:06 𝜆 diff nexus-default.properties nexus-default.properties.orig
+5d4
 < application-port-ssl=8444
-5c4
-< nexus-args=${karaf.etc}/jetty.xml,${karaf.etc}/jetty-http.xml,${karaf.etc}/jetty-https.xml,${karaf.etc}/jetty-http-redirect-to-https.xml,${karaf.etc}/jetty-requestlog.xml
+7c6
+< nexus-args=${jetty.etc}/jetty.xml,${jetty.etc}/jetty-http.xml,${jetty.etc}/jetty-https.xml,${jetty.etc}/jetty-http-redirect-to-https.xml,${jetty.etc}/jetty-requestlog.xml
 ---
-> nexus-args=${karaf.etc}/jetty.xml,${karaf.etc}/jetty-http.xml,${karaf.etc}/jetty-requestlog.xml
+> nexus-args=${jetty.etc}/jetty.xml,${jetty.etc}/jetty-http.xml,${jetty.etc}/jetty-requestlog.xml
 ----
 
 Get server's certificate
