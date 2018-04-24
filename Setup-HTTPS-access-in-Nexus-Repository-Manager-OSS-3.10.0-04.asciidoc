@@ -91,6 +91,8 @@ Or get another Repo server's certificate
 ### Test
 Restart Nexus and access: https://localhost:8444
 
+Default sign in username / password on Nexus Admin Console: admin / admin123
+
 ### Note
 * Use utility tool "KeyStore Explorer" add additional CA certificates into keystore.jks file, especially when Gradle / Maven output error like:
 
