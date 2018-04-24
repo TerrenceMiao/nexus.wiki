@@ -95,3 +95,7 @@ Restart Nexus and access: https://localhost:8444
 * Use utility tool "KeyStore Explorer" add additional CA certificates into keystore.jks file, especially when Gradle / Maven output error like:
 
 > sun.security.validator.ValidatorException: PKIX path building failed:     sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+
+* Nexus startup error "System Requirement max file descriptors [10240] likely too low. Increase to at least [65536]." Check:
+
+https://help.sonatype.com/repomanager3/system-requirements#filehandles
