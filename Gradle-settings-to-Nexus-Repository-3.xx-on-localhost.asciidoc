@@ -5,9 +5,7 @@ Gradle init file *~/.gradle/init.gradle*:
 allprojects {
     ext.RepoConfigurator = {
         maven {
-            // url = uri('http://localhost:8081/repository/maven-public/')
-            // url = uri('https://localhost:8444/repository/maven-public/')
-            url = uri('https://silencer.bigpond:8444/repository/maven-public/')
+            url = uri('https://localhost:8444/repository/maven-public/')
         }
     }
 
@@ -25,9 +23,9 @@ nexusBuildUserToken=miaoGADk
 nexusBuildPassToken=tq+ThCP8csuDK2yrqjloRsXGHDBABCDEF+cXgIGN5PEH
 nexusReleaseUserToken=miaoGADk
 nexusReleasePassToken=tq+ThCP8csuDK2yrqjloRsXGHDBABCDEF+cXgIGN5PEH
-nexusRepoURL=https://nexus.cd.paradise.org/nexus/content/groups/auspost-ddc-repositories
-nexusSnapshotURL=https://nexus.cd.paradise.org/nexus/content/repositories/auspost-ddc-snapshots
-nexusReleaseURL=https://nexus.cd.paradise.org/nexus/content/repositories/auspost-ddc-releases
+nexusRepoURL=https://localhost:4444/repository/paradise-public
+nexusSnapshotURL=https://localhost:4444/repository/paradise-snapshots
+nexusReleaseURL=https://localhost:4444/repositoy/paradise-releases
 
 // Nexus keystore on localhost
 systemProp.javax.net.ssl.trustStore=/Applications/nexus/etc/ssl/keystore.jks
@@ -38,7 +36,7 @@ systemProp.javax.net.ssl.keyStoreType=jks
 systemProp.javax.net.ssl.keyStorePassword=changeit
 ----
 
-In Gradle project build.gradle file:
+In Gradle project build.gradle file, when need publish built artefacts into local Nexus repository:
 
 [source,groovy]
 ----
