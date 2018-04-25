@@ -1,13 +1,5 @@
 ### Generate Self Signed certificate
-On a Mac at home, with Bigpond internet access. Full host name is "*silencer.bigpond*" and IP Address is *10.0.0.9*.
-
-[source,bash]
-----
-terrence@Silencer /usr/local//nexus-3.10.0-04/etc/ssl
-00:13:05 𝜆 keytool -genkeypair -keystore keystore.jks -storepass changeit -keypass changeit -alias jetty -keyalg RSA -keysize 2048 -validity 5000 -dname "CN=*.bigpond, O=Sonatype, L=Unspecified, ST=Unspecified, C=AU" -ext "SAN=DNS:silencer.bigpond,IP:10.0.0.9" -ext "BC=ca:true"
-----
-
-OR with different Internet Gateway, which has a different hostname and domain name. Run "nslookup 127.0.0.1" return full domain hostname e.g. "localhost.gateway".
+On a laptop try to setup local Nexus Repository, run "nslookup 127.0.0.1" return full domain hostname e.g. "localhost.gateway".
 
 [source,bash]
 ----
@@ -23,9 +15,9 @@ terrence@Silencer /usr/local/nexus-3.10.0-04/etc/ssl
 00:13:05 𝜆 keytool -genkeypair -keystore keystore.jks -storepass changeit -keypass changeit -alias jetty -keyalg RSA -keysize 2048 -validity 5000 -dname "CN=*.gateway, O=Sonatype, L=Unspecified, ST=Unspecified, C=AU" -ext "SAN=DNS:silencer.gateway" -ext "BC=ca:true"
 ----
 
-Make sure keystore.jks file is under /usr/local/nexus-3.10.0-04/etc/ssl directory.
+Copy keystore.jks file to /usr/local/nexus-3.10.0-04/etc/ssl directory.
 
-### Enable HTTPS access
+### Enable HTTPS access in Nexus Repository
 Change jetty-https.xml file:
 
 [source.bash]
@@ -44,7 +36,7 @@ terrence@Silencer /usr/local/nexus-3.10.0-04/etc/jetty
 >     <Set name="TrustStorePassword">OBF:1v2j1uum1xtv1zej1zer1xtn1uvk1v1v</Set>
 ----
 
-Add SSL port and include *jetty-https.xml* in file:
+Add SSL port support and include *jetty-https.xml* in files:
 [source.bash]
 ----
 terrence@Silencer /usr/local/nexus-3.10.0-04/etc
@@ -82,7 +74,7 @@ cqCkiA==
 -----END CERTIFICATE-----
 ----
 
-Or get another Repo server's certificate
+If you need add another Repository server's CA certificate:
 [source.bash]
 ----
 𝜆 keytool -printcert -rfc -sslserver bitbucket.cd.paradise.org:443 > bitbucket.cd.paradise.org.pem
@@ -91,7 +83,7 @@ Or get another Repo server's certificate
 ### Test
 Restart Nexus and access: https://localhost:8444
 
-Default sign in username / password on Nexus Admin Console: admin / admin123
+Default sign in username / password on Nexus Admin Console: *admin* / *admin123*
 
 ### Note
 * Use utility tool "KeyStore Explorer" add additional CA certificates into keystore.jks file, especially when Gradle / Maven output error like:
