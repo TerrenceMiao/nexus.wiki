@@ -28,10 +28,10 @@ nexusSnapshotURL=https://localhost:4444/repository/paradise-snapshots
 nexusReleaseURL=https://localhost:4444/repositoy/paradise-releases
 
 // Nexus keystore on localhost
-systemProp.javax.net.ssl.trustStore=/Applications/nexus/etc/ssl/keystore.jks
+systemProp.javax.net.ssl.trustStore=/usr/local/nexus/etc/ssl/keystore.jks
 systemProp.javax.net.ssl.trustStoreType=jks
 systemProp.javax.net.ssl.trustStorePassword=changeit
-systemProp.javax.net.ssl.keyStore=/Applications/nexus/etc/ssl/keystore.jks
+systemProp.javax.net.ssl.keyStore=/usr/local/nexus/etc/ssl/keystore.jks
 systemProp.javax.net.ssl.keyStoreType=jks
 systemProp.javax.net.ssl.keyStorePassword=changeit
 ----
