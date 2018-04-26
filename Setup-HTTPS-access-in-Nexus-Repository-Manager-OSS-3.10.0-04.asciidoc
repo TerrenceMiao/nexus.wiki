@@ -1,26 +1,25 @@
 ### Generate Self Signed certificate
 On a laptop try to setup local Nexus Repository, run "nslookup 127.0.0.1" return full domain hostname e.g. "localhost.gateway".
 
+In /usr/local/nexus-3.10.0-04/etc/ssl directory:
+
 [source,bash]
 ----
-terrence@Silencer /usr/local/nexus-3.10.0-04/etc/ssl
-00:13:05 𝜆 keytool -genkeypair -keystore keystore.jks -storepass changeit -keypass changeit -alias jetty -keyalg RSA -keysize 2048 -validity 5000 -dname "CN=*.gateway, O=Sonatype, L=Unspecified, ST=Unspecified, C=AU" -ext "SAN=DNS:localhost.gateway,IP:127.0.0.1" -ext "BC=ca:true"
+𝜆 keytool -genkeypair -keystore keystore.jks -storepass changeit -keypass changeit -alias jetty -keyalg RSA -keysize 2048 -validity 5000 -dname "CN=*.gateway, O=Sonatype, L=Unspecified, ST=Unspecified, C=AU" -ext "SAN=DNS:localhost.gateway,IP:127.0.0.1" -ext "BC=ca:true"
 ----
 
 OR, generate self-signed server certificate without specifying IP address.
 
 [source,bash]
 ----
-terrence@Silencer /usr/local/nexus-3.10.0-04/etc/ssl
-00:13:05 𝜆 keytool -genkeypair -keystore keystore.jks -storepass changeit -keypass changeit -alias jetty -keyalg RSA -keysize 2048 -validity 5000 -dname "CN=*.gateway, O=Sonatype, L=Unspecified, ST=Unspecified, C=AU" -ext "SAN=DNS:localhost.gateway" -ext "BC=ca:true"
+𝜆 keytool -genkeypair -keystore keystore.jks -storepass changeit -keypass changeit -alias jetty -keyalg RSA -keysize 2048 -validity 5000 -dname "CN=*.gateway, O=Sonatype, L=Unspecified, ST=Unspecified, C=AU" -ext "SAN=DNS:localhost.gateway" -ext "BC=ca:true"
 ----
 
 It's better use JDK's CA certificates list from e.g. /Library/Java/JavaVirtualMachines/jdk1.8.0_171.jdk/Contents/Home/jre/lib/security/cacerts. Then adding above key pair into it. The good part is you don't need to touch JDK's CA certificates list, and replace with a modified local environment CA certificates list version. To use this alternative CA certificates list, with Gradle, set:
 
 [source.bash]
 ----
-terrence@igloo /Users/terrence
-17:59:24 𝜆 cat .gradle/gradle.properties
+𝜆 cat .gradle/gradle.properties
 // Nexus keystore on localhost
 systemProp.javax.net.ssl.trustStore=/usr/local/nexus-3.10.0-04/etc/ssl/keystore.jks
 systemProp.javax.net.ssl.trustStoreType=jks
@@ -33,12 +32,11 @@ systemProp.javax.net.ssl.keyStorePassword=changeit
 Copy keystore.jks file to /usr/local/nexus-3.10.0-04/etc/ssl directory.
 
 ### Enable HTTPS access in Nexus Repository
-Change jetty-https.xml file:
+Change jetty-https.xml file in /usr/local/nexus-3.10.0-04/etc/jetty directory:
 
 [source.bash]
 ----
-terrence@Silencer /usr/local/nexus-3.10.0-04/etc/jetty
-00:18:59 𝜆 diff jetty-https.xml jetty-https.xml.orig
+𝜆 diff jetty-https.xml jetty-https.xml.orig
 25,26c25,26
 <     <Set name="KeyStorePassword">changeit</Set>
 <     <Set name="KeyManagerPassword">changeit</Set>
@@ -54,8 +52,7 @@ terrence@Silencer /usr/local/nexus-3.10.0-04/etc/jetty
 Add SSL port support and include *jetty-https.xml* in files:
 [source.bash]
 ----
-terrence@Silencer /usr/local/nexus-3.10.0-04/etc
-00:19:06 𝜆 diff nexus-default.properties nexus-default.properties.orig
+𝜆 diff nexus-default.properties nexus-default.properties.orig
 5d4
 < application-port-ssl=8444
 7c6
