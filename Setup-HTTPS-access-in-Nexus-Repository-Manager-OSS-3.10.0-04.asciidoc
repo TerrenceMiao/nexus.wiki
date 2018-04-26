@@ -12,7 +12,22 @@ OR, generate self-signed server certificate without specifying IP address.
 [source,bash]
 ----
 terrence@Silencer /usr/local/nexus-3.10.0-04/etc/ssl
-00:13:05 𝜆 keytool -genkeypair -keystore keystore.jks -storepass changeit -keypass changeit -alias jetty -keyalg RSA -keysize 2048 -validity 5000 -dname "CN=*.gateway, O=Sonatype, L=Unspecified, ST=Unspecified, C=AU" -ext "SAN=DNS:silencer.gateway" -ext "BC=ca:true"
+00:13:05 𝜆 keytool -genkeypair -keystore keystore.jks -storepass changeit -keypass changeit -alias jetty -keyalg RSA -keysize 2048 -validity 5000 -dname "CN=*.gateway, O=Sonatype, L=Unspecified, ST=Unspecified, C=AU" -ext "SAN=DNS:localhost.gateway" -ext "BC=ca:true"
+----
+
+It's better use JDK's CA certificates list from e.g. /Library/Java/JavaVirtualMachines/jdk1.8.0_171.jdk/Contents/Home/jre/lib/security/cacerts. Then adding above key pair into it. The good part is you don't need to touch JDK's CA certificates list, and replace with a modified local environment CA certificates list version. To use this alternative CA certificates list, with Gradle, set:
+
+[source.bash]
+----
+terrence@igloo /Users/terrence
+17:59:24 𝜆 cat .gradle/gradle.properties
+// Nexus keystore on localhost
+systemProp.javax.net.ssl.trustStore=/usr/local/nexus-3.10.0-04/etc/ssl/keystore.jks
+systemProp.javax.net.ssl.trustStoreType=jks
+systemProp.javax.net.ssl.trustStorePassword=changeit
+systemProp.javax.net.ssl.keyStore=/usr/local/nexus-3.10.0-04/etc/ssl/keystore.jks
+systemProp.javax.net.ssl.keyStoreType=jks
+systemProp.javax.net.ssl.keyStorePassword=changeit
 ----
 
 Copy keystore.jks file to /usr/local/nexus-3.10.0-04/etc/ssl directory.
