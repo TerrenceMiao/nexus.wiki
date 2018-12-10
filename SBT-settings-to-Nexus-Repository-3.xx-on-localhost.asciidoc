@@ -24,3 +24,5 @@ For SBT version 0.13 default credential file ~/.sbt/0.13/credentials.sbt
 ----
 credentials += Credentials(Path.userHome / ".sbt" / ".credentials")
 ----
+
+NOTE: add Nexus self-signed CA certification into $JAVA_HOME/jre/lib/security/cacerts file when access Nexus repository on localhost but can't find matched certificate on path.
