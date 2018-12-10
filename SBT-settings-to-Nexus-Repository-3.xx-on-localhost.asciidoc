@@ -1,0 +1,26 @@
+SBT repositories file ~/.sbt/repositories
+
+[source.console]
+----
+[repositories]
+  local
+    ivy-proxy-releases: https://localhost:8444/repository/maven-public/, [organization]/[module]/(scala_[scalaVersion]/)(sbt_[sbtVersion]/)[revision]/[type]s/[artifact](-[classifier]).[ext]
+    maven-proxy-releases: https://localhost:8444/repository/maven-public/
+----
+
+Repository credential file ~/.sbt/.credentials
+
+[source.console]
+----
+realm=Sonatype Nexus Repository Manager
+host=localhost:8444
+user=admin
+password=admin123
+----
+
+For SBT version 0.13 default credential file ~/.sbt/0.13/credentials.sbt
+
+[source.console]
+----
+credentials += Credentials(Path.userHome / ".sbt" / ".credentials")
+----
