@@ -8,7 +8,7 @@ SBT repositories file ~/.sbt/repositories
     maven-proxy-releases: https://localhost:8444/repository/maven-public/
 ----
 
-Repository credential file ~/.sbt/.credentials
+Repository credential file ~/.bintray/.credentials
 
 [source.console]
 ----
@@ -22,7 +22,7 @@ For SBT version 0.13 default credential file ~/.sbt/0.13/credentials.sbt
 
 [source.console]
 ----
-credentials += Credentials(Path.userHome / ".sbt" / ".credentials")
+credentials += Credentials(Path.userHome / ".bintray" / ".credentials")
 ----
 
 NOTE: add Nexus self-signed CA certification into $JAVA_HOME/jre/lib/security/cacerts file when access Nexus repository on localhost but can't find matched certificate on path.
