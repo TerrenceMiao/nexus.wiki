@@ -4,8 +4,10 @@ SBT repositories file ~/.sbt/repositories
 ----
 [repositories]
   local
-    ivy-proxy-releases: https://localhost:8444/repository/maven-public/, [organization]/[module]/(scala_[scalaVersion]/)(sbt_[sbtVersion]/)[revision]/[type]s/[artifact](-[classifier]).[ext]
-    maven-proxy-releases: https://localhost:8444/repository/maven-public/
+  maven-local
+  ivy-proxy-releases: https://localhost:8444/repository/maven-public/, [organization]/[module]/(scala_[scalaVersion]/)(sbt_[sbtVersion]/)[revision]/[type]s/[artifact](-[classifier]).[ext]
+  maven-proxy-releases: https://localhost:8444/repository/maven-releases/
+  maven-proxy-snapshots: https://localhost:8444/repository/maven-snapshots/
 ----
 
 Repository credential file ~/.bintray/.credentials
@@ -25,4 +27,22 @@ For SBT version 0.13 default credential file ~/.sbt/0.13/credentials.sbt
 credentials += Credentials(Path.userHome / ".bintray" / ".credentials")
 ----
 
+For SBT version 0.13 global settings file ~/.sbt/0.13/global.sbt
+
+[source.console]
+----
+externalResolvers <<= (bootResolvers, externalResolvers) map (
+    (boot: Option[Seq[sbt.Resolver]], ext: Seq[sbt.Resolver]) => {
+        boot.getOrElse(Seq.empty[sbt.Resolver]).foreach(b => println("Boot::: " + b.toString))
+        ext.foreach(e => println("External::: " + e.toString))
+        (boot.getOrElse(Seq.empty[sbt.Resolver]) ++ ext).distinct
+    }
+)
+----
+
 NOTE: add Nexus self-signed CA certification into $JAVA_HOME/jre/lib/security/cacerts file when access Nexus repository on localhost but can't find matched certificate on path.
+
+References
+==========
+
+- Set up your SBT for personal proxy use, _https://www.clever-cloud.com/blog/engineering/2013/11/30/set-up-sbt-for-proxy-use/_
